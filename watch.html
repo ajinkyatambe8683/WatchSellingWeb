@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Luxury Watch Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <a href="watch.html" class="logo">
+        <span class="logo-text">Chronos</span>
+    </a>
+    <ul>
+        <li><a href="watch.html">Home</a></li>
+        <li><a href="#product-list">Watches</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+    <h1>Timeless Elegance</h1>
+    <p>Discover our curated collection of world-class timepieces, crafted for those who appreciate the finer things in life.</p>
+    <a href="#product-list" class="product button" style="width: auto; text-decoration: none; display: inline-block;">Explore Collection</a>
+</header>
+
+<!-- Cart -->
+<div class="cart">
+    <h3>Your Selection</h3>
+    <ul id="cart-items">
+        <!-- Items will be injected here -->
+    </ul>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+    <button class="form-btn" style="margin-top: 20px;">Checkout</button>
+</div>
+
+<!-- Products -->
+<div class="container">
+    <h2 id="product-list">Exquisite Collection</h2>
+    <div class="products" id="product-list-container"></div>
+</div>
+
+<script>
+const products = [
+    {id:1, name:"Rolex GMT-Master II", price:750000, img:"https://images.unsplash.com/photo-1547996160-81dfa63595dd?auto=format&fit=crop&q=80&w=400"},
+    {id:2, name:"Omega Seamaster", price:450000, img:"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=400"},
+    {id:3, name:"Patek Philippe Calatrava", price:1200000, img:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=400"},
+    {id:4, name:"Audemars Piguet", price:1800000, img:"https://images.unsplash.com/photo-1524805444758-085c5135111b?auto=format&fit=crop&q=80&w=400"},
+    {id:5, name:"Cartier Tank", price:350000, img:"https://images.unsplash.com/photo-1508685096489-77a46807e01d?auto=format&fit=crop&q=80&w=400"},
+    {id:6, name:"Tag Heuer Carrera", price:280000, img:"https://images.unsplash.com/photo-1619134704536-69bb2057313a?auto=format&fit=crop&q=80&w=400"},
+    {id:7, name:"IWC Portugieser", price:620000, img:"https://images.unsplash.com/photo-1548171916-c0dea7f9300e?auto=format&fit=crop&q=80&w=400"},
+    {id:8, name:"Breitling Navitimer", price:550000, img:"https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=400"},
+    {id:9, name:"Jaeger-LeCoultre", price:890000, img:"https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=400"}
+];
+
+const productList = document.getElementById("product-list-container");
+const cartItems = document.getElementById("cart-items");
+const totalDisplay = document.getElementById("total");
+
+let cart = [];
+let total = 0;
+
+// Display products
+products.forEach(product => {
+    const div = document.createElement("div");
+    div.classList.add("product");
+
+    div.innerHTML = `
+        <img src="${product.img}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>₹${product.price.toLocaleString()}</p>
+        <button onclick="addToCart(${product.id})">Reserve Now</button>
+    `;
+
+    productList.appendChild(div);
+});
+
+// Add to cart
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    total += product.price;
+
+    updateCart();
+}
+
+// Update cart UI
+function updateCart() {
+    cartItems.innerHTML = "";
+    cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span>${item.name}</span>
+            <span>₹${item.price.toLocaleString()}</span>
+        `;
+        cartItems.appendChild(li);
+    });
+
+    totalDisplay.textContent = total.toLocaleString();
+}
+</script>
+
+</body>
+</html>
